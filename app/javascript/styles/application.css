@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgb(16 185 129 / 0.15), transparent 30%),
+    radial-gradient(circle at top right, rgb(245 158 11 / 0.14), transparent 24%),
+    linear-gradient(180deg, #faf6ef 0%, #f5efe6 46%, #fbf8f3 100%);
+  color: #0f172a;
+  font-family: "Manrope", sans-serif;
+  transition:
+    background 220ms ease,
+    color 220ms ease;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgb(16 185 129 / 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgb(245 158 11 / 0.12), transparent 20%),
+    linear-gradient(180deg, #020617 0%, #0f172a 48%, #111827 100%);
+  color: #e2e8f0;
+}
+
+.font-display {
+  font-family: "Instrument Serif", serif;
+}
+
+.dashboard-body {
+  min-height: 100vh;
+}
+
+.dashboard-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 2rem;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow: 0 34px 90px -48px rgb(15 23 42 / 0.45);
+  backdrop-filter: blur(16px);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.dark .dashboard-panel {
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(2 6 23 / 0.72);
+  box-shadow: 0 34px 90px -48px rgb(0 0 0 / 0.8);
+}
+
+.dashboard-panel--hero {
+  padding: 1.5rem;
+}
+
+.dashboard-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(4px);
+  opacity: 0.9;
+  animation: dashboard-drift 18s ease-in-out infinite;
+}
+
+.dashboard-orb--mint {
+  top: -3rem;
+  left: -3rem;
+  height: 13rem;
+  width: 13rem;
+  background: radial-gradient(circle, rgb(16 185 129 / 0.32), transparent 65%);
+}
+
+.dashboard-orb--amber {
+  right: -2rem;
+  bottom: -4rem;
+  height: 12rem;
+  width: 12rem;
+  background: radial-gradient(circle, rgb(245 158 11 / 0.28), transparent 62%);
+  animation-delay: -6s;
+}
+
+.dark .dashboard-orb--mint {
+  background: radial-gradient(circle, rgb(16 185 129 / 0.22), transparent 65%);
+}
+
+.dark .dashboard-orb--amber {
+  background: radial-gradient(circle, rgb(245 158 11 / 0.18), transparent 62%);
+}
+
+.dashboard-rise {
+  animation: dashboard-rise 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+
+.dashboard-rise--2 {
+  animation-delay: 0.06s;
+}
+
+.dashboard-rise--3 {
+  animation-delay: 0.12s;
+}
+
+.dashboard-rise--4 {
+  animation-delay: 0.18s;
+}
+
+@keyframes dashboard-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.06);
+  }
+}
+
+@keyframes dashboard-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 640px) {
+  .dashboard-panel--hero {
+    padding: 2rem;
+  }
+}
